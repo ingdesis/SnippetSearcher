@@ -118,6 +118,51 @@ class PrintScriptLanguageTests {
 	}
 
 	@Test
+	void readsTheLibraryVersion() {
+		server.expect(requestTo("http://printscript-service/version"))
+				.andRespond(withSuccess("{\"library\": \"0.3.1\"}", MediaType.APPLICATION_JSON));
+
+		assertThat(language.libraryVersion()).isEqualTo("0.3.1");
+	}
+
+	@Test
+	void anEmptyAnswerGivesEmptyResults() {
+		server.expect(requestTo("http://printscript-service/version")).andRespond(withSuccess());
+		server.expect(requestTo("http://printscript-service/validate")).andRespond(withSuccess());
+		server.expect(requestTo("http://printscript-service/evaluate")).andRespond(withSuccess());
+		server.expect(requestTo("http://printscript-service/rules")).andRespond(withSuccess());
+		server.expect(requestTo("http://printscript-service/lint")).andRespond(withSuccess());
+		server.expect(requestTo("http://printscript-service/format")).andRespond(withSuccess());
+
+		assertThat(language.libraryVersion()).isNull();
+		assertThat(language.validate("x", "1.1")).isEmpty();
+		assertThat(language.evaluate("x", "1.1", List.of()).outputs()).isEmpty();
+		assertThat(language.rules().lint()).isEmpty();
+		assertThat(language.lint("x", "1.1", java.util.Map.of())).isEmpty();
+		var formatted = language.format("x", "1.1", java.util.Map.of());
+		assertThat(formatted.content()).isEqualTo("x");
+		assertThat(formatted.failed()).isFalse();
+		server.verify();
+	}
+
+	@Test
+	void missingListsInTheAnswerAreEmpty() {
+		server.expect(requestTo("http://printscript-service/evaluate"))
+				.andRespond(withSuccess("{}", MediaType.APPLICATION_JSON));
+		server.expect(requestTo("http://printscript-service/lint"))
+				.andRespond(withSuccess("{}", MediaType.APPLICATION_JSON));
+		server.expect(requestTo("http://printscript-service/format"))
+				.andRespond(withSuccess("{\"content\": \"y\"}", MediaType.APPLICATION_JSON));
+
+		var evaluation = language.evaluate("x", "1.1", List.of());
+		assertThat(evaluation.outputs()).isEmpty();
+		assertThat(evaluation.failed()).isFalse();
+		assertThat(language.lint("x", "1.1", java.util.Map.of())).isEmpty();
+		assertThat(language.format("x", "1.1", java.util.Map.of()).failed()).isFalse();
+		server.verify();
+	}
+
+	@Test
 	void validCodeHasNoDiagnostics() {
 		server.expect(requestTo("http://printscript-service/validate"))
 				.andRespond(withSuccess("{\"diagnostics\": []}", MediaType.APPLICATION_JSON));
