@@ -217,6 +217,18 @@ class LiveExecutionTests {
 	}
 
 	@Test
+	void aBlankTokenClosesWith4401() throws Exception {
+		assertThat(closeCodeFor(SALUDO, "{\"type\": \"start\", \"token\": \"  \"}")).isEqualTo(4401);
+	}
+
+	@Test
+	void ifPermissionServiceFailsTheConnectionClosesWith1011() throws Exception {
+		when(permissions.access(SALUDO)).thenThrow(new IllegalStateException("Permission Service no responde"));
+
+		assertThat(closeCodeFor(SALUDO, "{\"type\": \"start\", \"token\": \"" + TOKEN + "\"}")).isEqualTo(1011);
+	}
+
+	@Test
 	void anUnknownSnippetClosesWith4404() throws Exception {
 		assertThat(closeCodeFor(UNKNOWN, "{\"type\": \"start\", \"token\": \"" + TOKEN + "\"}")).isEqualTo(4404);
 	}
