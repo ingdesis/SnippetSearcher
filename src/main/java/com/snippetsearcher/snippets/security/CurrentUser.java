@@ -1,6 +1,7 @@
 package com.snippetsearcher.snippets.security;
 
 import java.util.Optional;
+
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
 import org.springframework.stereotype.Component;
@@ -12,25 +13,21 @@ import org.springframework.stereotype.Component;
 @Component
 public class CurrentUser {
 
-    public String id() {
-        return jwt().map(JwtAuthenticationToken::getName)
-                .orElseThrow(
-                        () ->
-                                new IllegalStateException(
-                                        "El pedido no tiene un usuario autenticado"));
-    }
+	public String id() {
+		return jwt()
+				.map(JwtAuthenticationToken::getName)
+				.orElseThrow(() -> new IllegalStateException("El pedido no tiene un usuario autenticado"));
+	}
 
-    // El token tal como llegó, para reenviárselo a Permission Service. Vacío
-    // fuera de un pedido del usuario (por ejemplo, en un trabajo en segundo
-    // plano).
-    public Optional<String> token() {
-        return jwt().map(authentication -> authentication.getToken().getTokenValue());
-    }
+	// El token tal como llegó, para reenviárselo a Permission Service. Vacío
+	// fuera de un pedido del usuario (por ejemplo, en un trabajo en segundo
+	// plano).
+	public Optional<String> token() {
+		return jwt().map(authentication -> authentication.getToken().getTokenValue());
+	}
 
-    private Optional<JwtAuthenticationToken> jwt() {
-        var authentication = SecurityContextHolder.getContext().getAuthentication();
-        return authentication instanceof JwtAuthenticationToken jwt
-                ? Optional.of(jwt)
-                : Optional.empty();
-    }
+	private Optional<JwtAuthenticationToken> jwt() {
+		var authentication = SecurityContextHolder.getContext().getAuthentication();
+		return authentication instanceof JwtAuthenticationToken jwt ? Optional.of(jwt) : Optional.empty();
+	}
 }

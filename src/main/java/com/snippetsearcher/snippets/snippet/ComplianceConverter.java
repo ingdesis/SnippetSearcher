@@ -7,13 +7,13 @@ import jakarta.persistence.Converter;
 @Converter(autoApply = true)
 public class ComplianceConverter implements AttributeConverter<Compliance, String> {
 
-    @Override
-    public String convertToDatabaseColumn(Compliance compliance) {
-        return compliance.value();
-    }
+	@Override
+	public String convertToDatabaseColumn(Compliance compliance) {
+		return compliance.value();
+	}
 
-    @Override
-    public Compliance convertToEntityAttribute(String value) {
-        return Compliance.fromValue(value);
-    }
+	@Override
+	public Compliance convertToEntityAttribute(String value) {
+		return Compliance.fromValue(value);
+	}
 }

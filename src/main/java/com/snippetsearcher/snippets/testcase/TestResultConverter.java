@@ -7,13 +7,13 @@ import jakarta.persistence.Converter;
 @Converter(autoApply = true)
 public class TestResultConverter implements AttributeConverter<TestResult, String> {
 
-    @Override
-    public String convertToDatabaseColumn(TestResult result) {
-        return result == null ? null : result.value();
-    }
+	@Override
+	public String convertToDatabaseColumn(TestResult result) {
+		return result == null ? null : result.value();
+	}
 
-    @Override
-    public TestResult convertToEntityAttribute(String value) {
-        return value == null ? null : TestResult.fromValue(value);
-    }
+	@Override
+	public TestResult convertToEntityAttribute(String value) {
+		return value == null ? null : TestResult.fromValue(value);
+	}
 }

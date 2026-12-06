@@ -9,7 +9,8 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 @EnableScheduling
 public class SnippetServiceApplication {
 
-    public static void main(String[] args) {
-        SpringApplication.run(SnippetServiceApplication.class, args);
-    }
+	public static void main(String[] args) {
+		SpringApplication.run(SnippetServiceApplication.class, args);
+	}
+
 }

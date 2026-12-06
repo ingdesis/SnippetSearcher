@@ -4,7 +4,7 @@ plugins {
 	id 'checkstyle'
 	id 'pmd'
 	id 'jacoco'
-	// Formato: Spotless, como la librería PrintScript. Ver \"Linter y cobertura\" en Decisiones técnicas de SnippetSearcher.
+	// Formato: Spotless. Ver "Linter y cobertura" en Decisiones técnicas de SnippetSearcher.
 	id 'com.diffplug.spotless' version '8.10.4'
 	id 'org.springframework.boot' version '4.1.1'
 	id 'io.spring.dependency-management' version '1.1.7'
@@ -128,17 +128,20 @@ tasks.named('pmdTest') {
 	ruleSetFiles = files('config/pmd/ruleset-test.xml')
 }
 
-// Formato: Spotless, con las mismas reglas que la librería PrintScript. Cada
-// lenguaje con su formateador estándar y versión fija, sin estilo propio que
-// mantener: google-java-format en variante AOSP (4 espacios, 100 columnas) para
-// Java, y para Markdown y YAML solo sin espacios al final y con salto final.
-// ./gradlew spotlessApply formatea; spotlessCheck corre dentro de ./gradlew
-// build, así que el CI rechaza el código sin formatear.
+// Formato: Spotless liviano. Mantiene los tabs de Spring Initializr y no
+// reacomoda el código. En Java: sin imports sin usar, sin espacios al final y
+// con salto final. En Markdown y YAML, lo mismo que la librería PrintScript.
+// No usa google-java-format, el de la librería, porque solo sangra con
+// espacios. Tampoco convierte espacios en tabs: cambiaría el texto de los
+// bloques de texto (""") de los tests. Los tabs los pone el editor, con
+// .editorconfig. ./gradlew spotlessApply formatea; spotlessCheck corre dentro
+// de ./gradlew build, así que el CI rechaza el código sin formatear.
 spotless {
 	java {
 		target 'src/**/*.java'
-		googleJavaFormat('1.30.0').aosp()
 		removeUnusedImports()
+		trimTrailingWhitespace()
+		endWithNewline()
 	}
 	format 'textos', {
 		target '**/*.md', '**/*.yml', '**/*.yaml'

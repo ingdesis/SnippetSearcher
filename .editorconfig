@@ -1,4 +1,4 @@
-# Formato del servicio, el mismo que la librería PrintScript.
+# Formato del servicio.
 # Lo aplica Spotless (./gradlew spotlessApply); esto es para que el editor escriba igual.
 
 root = true
@@ -9,15 +9,11 @@ end_of_line = lf
 insert_final_newline = true
 trim_trailing_whitespace = true
 
-# 4 espacios y 100 columnas es lo que impone googleJavaFormat().aosp().
-[*.java]
-indent_style = space
-indent_size = 4
-max_line_length = 100
-
-# build.gradle sigue con tabs, como lo generó Spring Initializr: Spotless no lo formatea.
-[*.gradle]
+# Java y build.gradle con tabs, como los generó Spring Initializr. Spotless
+# revisa los .java; build.gradle no lo formatea.
+[*.{java,gradle}]
 indent_style = tab
+indent_size = 4
 
 [*.{yml,yaml,json}]
 indent_style = space

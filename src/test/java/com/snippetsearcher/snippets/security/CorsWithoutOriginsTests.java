@@ -16,28 +16,26 @@ import org.springframework.test.web.servlet.MockMvc;
 @AutoConfigureMockMvc
 class CorsWithoutOriginsTests {
 
-    @Autowired private MockMvc mvc;
+	@Autowired
+	private MockMvc mvc;
 
-    @Test
-    void rejectsEveryOrigin() throws Exception {
-        mvc.perform(
-                        options("/snippets")
-                                .header("Origin", "https://snippetsearcher-dev.duckdns.org")
-                                .header("Access-Control-Request-Method", "GET"))
-                .andExpect(status().isForbidden())
-                .andExpect(header().doesNotExist("Access-Control-Allow-Origin"));
-    }
+	@Test
+	void rejectsEveryOrigin() throws Exception {
+		mvc.perform(options("/snippets")
+						.header("Origin", "https://snippetsearcher-dev.duckdns.org")
+						.header("Access-Control-Request-Method", "GET"))
+				.andExpect(status().isForbidden())
+				.andExpect(header().doesNotExist("Access-Control-Allow-Origin"));
+	}
 
-    // Detrás del proxy, la UI y la API están en el mismo origin: el navegador
-    // manda un Origin igual al Host del pedido, y eso no es CORS. Sin la
-    // variable, la UI de la VM tiene que seguir andando.
-    @Test
-    void sameOriginIsNotAffected() throws Exception {
-        mvc.perform(
-                        get("/languages")
-                                .header("Host", "snippetsearcher-dev.duckdns.org")
-                                .header("Origin", "http://snippetsearcher-dev.duckdns.org")
-                                .with(TestUsers.ana()))
-                .andExpect(status().isOk());
-    }
+	// Detrás del proxy, la UI y la API están en el mismo origin: el navegador
+	// manda un Origin igual al Host del pedido, y eso no es CORS. Sin la
+	// variable, la UI de la VM tiene que seguir andando.
+	@Test
+	void sameOriginIsNotAffected() throws Exception {
+		mvc.perform(get("/languages")
+						.header("Host", "snippetsearcher-dev.duckdns.org")
+						.header("Origin", "http://snippetsearcher-dev.duckdns.org").with(TestUsers.ana()))
+				.andExpect(status().isOk());
+	}
 }

@@ -4,11 +4,12 @@ package com.snippetsearcher.snippets.observability;
 // filtra en New Relic.
 public final class LogContext {
 
-    public static final String REQUEST_ID = "requestId";
-    public static final String USER = "user";
-    public static final String SERVICE = "service";
-    public static final String SNIPPET_ID = "snippetId";
-    public static final String SERVICE_NAME = "snippet-service";
+	public static final String REQUEST_ID = "requestId";
+	public static final String USER = "user";
+	public static final String SERVICE = "service";
+	public static final String SNIPPET_ID = "snippetId";
+	public static final String SERVICE_NAME = "snippet-service";
 
-    private LogContext() {}
+	private LogContext() {
+	}
 }

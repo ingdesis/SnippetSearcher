@@ -6,5 +6,5 @@ import java.util.UUID;
 @FunctionalInterface
 public interface AnalysisQueue {
 
-    void publish(AnalysisTask task, UUID snippetId, int revision);
+	void publish(AnalysisTask task, UUID snippetId, int revision);
 }

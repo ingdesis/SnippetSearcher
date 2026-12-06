@@ -1,6 +1,7 @@
 package com.snippetsearcher.snippets.observability;
 
 import java.io.IOException;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
@@ -15,40 +16,30 @@ import org.springframework.http.client.ClientHttpResponse;
 // (X-Request-Id), para que sus logs lleven el mismo.
 public class OutboundCallLogger implements ClientHttpRequestInterceptor {
 
-    private static final Logger log = LoggerFactory.getLogger(OutboundCallLogger.class);
+	private static final Logger log = LoggerFactory.getLogger(OutboundCallLogger.class);
 
-    @Override
-    public ClientHttpResponse intercept(
-            HttpRequest request, byte[] body, ClientHttpRequestExecution execution)
-            throws IOException {
-        var target = request.getURI().getHost() + request.getURI().getPath();
-        var requestId = MDC.get(LogContext.REQUEST_ID);
-        if (requestId != null
-                && !request.getHeaders().containsHeader(RequestContextFilter.REQUEST_ID_HEADER)) {
-            request.getHeaders().set(RequestContextFilter.REQUEST_ID_HEADER, requestId);
-        }
-        long start = System.nanoTime();
-        try {
-            var response = execution.execute(request, body);
-            log.info(
-                    "llamada {} {} → {} en {} ms",
-                    request.getMethod(),
-                    target,
-                    response.getStatusCode().value(),
-                    elapsedMs(start));
-            return response;
-        } catch (IOException | RuntimeException e) {
-            log.warn(
-                    "llamada {} {} → falló en {} ms: {}",
-                    request.getMethod(),
-                    target,
-                    elapsedMs(start),
-                    e.getMessage());
-            throw e;
-        }
-    }
+	@Override
+	public ClientHttpResponse intercept(HttpRequest request, byte[] body, ClientHttpRequestExecution execution)
+			throws IOException {
+		var target = request.getURI().getHost() + request.getURI().getPath();
+		var requestId = MDC.get(LogContext.REQUEST_ID);
+		if (requestId != null && !request.getHeaders().containsHeader(RequestContextFilter.REQUEST_ID_HEADER)) {
+			request.getHeaders().set(RequestContextFilter.REQUEST_ID_HEADER, requestId);
+		}
+		long start = System.nanoTime();
+		try {
+			var response = execution.execute(request, body);
+			log.info("llamada {} {} → {} en {} ms", request.getMethod(), target, response.getStatusCode().value(),
+					elapsedMs(start));
+			return response;
+		} catch (IOException | RuntimeException e) {
+			log.warn("llamada {} {} → falló en {} ms: {}", request.getMethod(), target, elapsedMs(start),
+					e.getMessage());
+			throw e;
+		}
+	}
 
-    private static long elapsedMs(long start) {
-        return (System.nanoTime() - start) / 1_000_000;
-    }
+	private static long elapsedMs(long start) {
+		return (System.nanoTime() - start) / 1_000_000;
+	}
 }
