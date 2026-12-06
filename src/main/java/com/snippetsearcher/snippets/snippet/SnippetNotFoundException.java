@@ -4,9 +4,9 @@ import java.util.UUID;
 
 public class SnippetNotFoundException extends RuntimeException {
 
-	private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 1L;
 
-	public SnippetNotFoundException(UUID id) {
-		super("No existe el snippet " + id);
-	}
+    public SnippetNotFoundException(UUID id) {
+        super("No existe el snippet " + id);
+    }
 }

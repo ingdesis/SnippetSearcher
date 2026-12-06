@@ -8,9 +8,8 @@ import jakarta.validation.constraints.Size;
 // opcionales: la UI de la cátedra no los manda. extension se ignora: sale de
 // la configuración del lenguaje.
 public record CreateSnippetRequest(
-		@NotBlank @Size(max = 255) String name,
-		String description,
-		@NotBlank String language,
-		String version,
-		@NotNull String content) {
-}
+        @NotBlank @Size(max = 255) String name,
+        String description,
+        @NotBlank String language,
+        String version,
+        @NotNull String content) {}

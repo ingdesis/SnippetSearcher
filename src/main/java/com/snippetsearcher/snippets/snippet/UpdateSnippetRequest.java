@@ -8,9 +8,9 @@ import jakarta.validation.constraints.Size;
 // content; los metadatos son opcionales (la US-2 permite cambiarlos) y el que
 // no viene queda como estaba. name, si viene, no puede quedar vacío.
 public record UpdateSnippetRequest(
-		@NotNull String content,
-		@Size(max = 255) @Pattern(regexp = "(?s).*\\S.*", message = "no puede estar vacío") String name,
-		String description,
-		String language,
-		String version) {
-}
+        @NotNull String content,
+        @Size(max = 255) @Pattern(regexp = "(?s).*\\S.*", message = "no puede estar vacío")
+                String name,
+        String description,
+        String language,
+        String version) {}

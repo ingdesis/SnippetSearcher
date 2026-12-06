@@ -1,4 +1,3 @@
 package com.snippetsearcher.snippets.snippet;
 
-public record FormatResponse(String content) {
-}
+public record FormatResponse(String content) {}

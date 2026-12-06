@@ -8,11 +8,11 @@ import java.util.UUID;
 // vacías.
 public record RunTestRequest(UUID id, List<String> input, List<String> output) {
 
-	public List<String> inputs() {
-		return input == null ? List.of() : input;
-	}
+    public List<String> inputs() {
+        return input == null ? List.of() : input;
+    }
 
-	public List<String> outputs() {
-		return output == null ? List.of() : output;
-	}
+    public List<String> outputs() {
+        return output == null ? List.of() : output;
+    }
 }

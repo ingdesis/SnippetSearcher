@@ -8,9 +8,9 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 @RestControllerAdvice
 public class RuleErrors {
 
-	// Una regla que no existe, un valor que no sirve o dos reglas opuestas.
-	@ExceptionHandler(InvalidRulesException.class)
-	public ProblemDetail invalidRules(InvalidRulesException e) {
-		return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, e.getMessage());
-	}
+    // Una regla que no existe, un valor que no sirve o dos reglas opuestas.
+    @ExceptionHandler(InvalidRulesException.class)
+    public ProblemDetail invalidRules(InvalidRulesException e) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, e.getMessage());
+    }
 }
