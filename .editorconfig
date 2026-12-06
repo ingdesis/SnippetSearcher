@@ -1,0 +1,28 @@
+# Formato del servicio.
+# Lo aplica Spotless (./gradlew spotlessApply); esto es para que el editor escriba igual.
+
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# Java y build.gradle con tabs, como los generó Spring Initializr. Spotless
+# revisa los .java; build.gradle no lo formatea.
+[*.{java,gradle}]
+indent_style = tab
+indent_size = 4
+
+[*.{yml,yaml,json}]
+indent_style = space
+indent_size = 2
+
+[*.xml]
+indent_style = space
+indent_size = 4
+
+# El script del wrapper para Windows tiene que quedar en CRLF o deja de funcionar.
+[*.bat]
+end_of_line = crlf
