@@ -1,0 +1,32 @@
+# Formato del servicio, el mismo que la librería PrintScript.
+# Lo aplica Spotless (./gradlew spotlessApply); esto es para que el editor escriba igual.
+
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# 4 espacios y 100 columnas es lo que impone googleJavaFormat().aosp().
+[*.java]
+indent_style = space
+indent_size = 4
+max_line_length = 100
+
+# build.gradle sigue con tabs, como lo generó Spring Initializr: Spotless no lo formatea.
+[*.gradle]
+indent_style = tab
+
+[*.{yml,yaml,json}]
+indent_style = space
+indent_size = 2
+
+[*.xml]
+indent_style = space
+indent_size = 4
+
+# El script del wrapper para Windows tiene que quedar en CRLF o deja de funcionar.
+[*.bat]
+end_of_line = crlf

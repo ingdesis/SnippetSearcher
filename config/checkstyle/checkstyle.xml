@@ -7,10 +7,10 @@
   Convenciones de código de Snippet Service (#88).
 
   Parte de la configuración de la librería PrintScript (config/checkstyle de
-  ingdesis/PrintScript), con un solo cambio: acá se indenta con tabs,
-  como generó Spring Initializr, así que no está FileTabCharacter. No hay
-  formateador (Spotless): Checkstyle mira cómo se llaman las cosas y qué
-  construcciones son un error probable, no el formato.
+  ingdesis/PrintScript). El formato lo pone Spotless con google-java-format
+  (AOSP, 4 espacios), igual que en la librería: Checkstyle mira cómo se llaman
+  las cosas y qué construcciones son un error probable. FileTabCharacter queda
+  como comprobación básica, como en la librería.
 
   Ver "Linter y cobertura" en Decisiones técnicas de SnippetSearcher.
 
@@ -23,6 +23,11 @@
 <module name="Checker">
     <property name="severity" value="error"/> <!-- cualquier incumplimiento de cualquier regla es un error, no un warning -->
     <property name="fileExtensions" value="java"/> <!-- solo se miran archivos java -->
+
+    <!-- La cubre el formateador; queda como comprobación básica, como en la librería. -->
+    <module name="FileTabCharacter"> <!-- prohibido el carácter de tabulación -->
+        <property name="eachLine" value="true"/> <!-- sin esto reporta solo la primera tabulación de cada archivo -->
+    </module>
 
     <!--
       La clase que arranca Spring (@SpringBootApplication) solo tiene main, pero
