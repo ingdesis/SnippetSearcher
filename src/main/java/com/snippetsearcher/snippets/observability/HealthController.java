@@ -20,8 +20,7 @@ public class HealthController {
 
 	@GetMapping("/health")
 	public ResponseEntity<Map<String, String>> health() {
-		return health.isUp()
-				? ResponseEntity.ok(Map.of("status", "UP"))
-				: ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(Map.of("status", "DOWN"));
+		return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(Map.of("status", "DOWN"));
+
 	}
 }
